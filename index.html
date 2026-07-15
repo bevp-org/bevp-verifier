@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0d0d0d" />
+    <title>BEVP Offline Verifier</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0d0d0d;
+        --fg: #e5e2e1;
+        --gold: #cca43b;
+        --muted: #9a907d;
+        --ok: #00e676;
+        --bad: #ffb4ab;
+        font-family: Inter, system-ui, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: var(--bg);
+        color: var(--fg);
+        padding: 24px 20px 48px;
+      }
+      h1 {
+        font-family: Georgia, 'Libre Caslon Text', serif;
+        color: var(--gold);
+        font-size: 1.5rem;
+        margin: 0 0 8px;
+      }
+      p.lead {
+        color: var(--muted);
+        margin: 0 0 24px;
+        line-height: 1.5;
+      }
+      .card {
+        border: 1px solid rgb(204 164 59 / 0.35);
+        border-radius: 8px;
+        padding: 16px;
+        margin-bottom: 16px;
+        background: #1c1b1b;
+      }
+      label {
+        display: block;
+        font-family: ui-monospace, monospace;
+        font-size: 12px;
+        letter-spacing: 0.04em;
+        color: var(--gold);
+        margin-bottom: 8px;
+      }
+      input[type='text'],
+      textarea {
+        width: 100%;
+        background: #131313;
+        border: 1px solid #4e4636;
+        color: var(--fg);
+        border-radius: 4px;
+        padding: 10px;
+        font-family: ui-monospace, monospace;
+        font-size: 12px;
+      }
+      button,
+      .file-btn {
+        display: inline-block;
+        margin-top: 12px;
+        background: var(--gold);
+        color: #3e2e00;
+        border: 0;
+        border-radius: 999px;
+        padding: 10px 18px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      button.secondary {
+        background: transparent;
+        border: 1px solid rgb(204 164 59 / 0.5);
+        color: var(--gold);
+      }
+      #result {
+        white-space: pre-wrap;
+        font-family: ui-monospace, monospace;
+        font-size: 12px;
+        line-height: 1.5;
+      }
+      #result.ok {
+        color: var(--ok);
+      }
+      #result.bad {
+        color: var(--bad);
+      }
+      .hint {
+        font-size: 12px;
+        color: var(--muted);
+        margin-top: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>BEVP Offline Verifier</h1>
+    <p class="lead">
+      Drop an <code>.ots</code> proof and the evidence root (or original file). Works offline after load — no BEVP
+      servers required for pending digest checks; Bitcoin upgrade verification may use public explorers when online.
+    </p>
+
+    <div class="card">
+      <label for="digest">Evidence root (sha256 hex) — optional if you provide original bytes</label>
+      <input id="digest" type="text" placeholder="64-char hex from Eternal Vows certificate" />
+    </div>
+
+    <div class="card">
+      <label for="ots">OpenTimestamps proof (.ots)</label>
+      <input id="ots" type="file" accept=".ots,application/octet-stream,*/*" />
+      <p class="hint" id="ots-name"></p>
+    </div>
+
+    <div class="card">
+      <label for="payload">Original file (optional — hashed as sha256)</label>
+      <input id="payload" type="file" />
+      <p class="hint" id="payload-name"></p>
+    </div>
+
+    <button id="verify" type="button">Verify</button>
+    <button id="clear" class="secondary" type="button">Clear</button>
+
+    <div class="card" style="margin-top: 20px">
+      <label>Result</label>
+      <div id="result">Waiting…</div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
